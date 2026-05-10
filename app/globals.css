@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-montserrat);
+  --color-primary: #00adef;
+  --color-primary-foreground: #ffffff;
+  --color-primary-dark: #008abf;
+  --color-navy: #0b2a4e;
+  --color-navy-foreground: #ffffff;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #6b7280;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #333333;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Article Content Typography */
+.article-content {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #374151;
+}
+
+.article-content h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.article-content h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-content p {
+  margin-bottom: 1.25rem;
+}
+
+.article-content strong,
+.article-content b {
+  font-weight: 700;
+  color: #111827;
+}
+
+.article-content em,
+.article-content i {
+  font-style: italic;
+}
+
+.article-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-content li {
+  margin-bottom: 0.1rem;
+  color: #374151;
+}
+.article-content li p {
+  margin-bottom: 0.1rem;
+}
+
+.article-content a {
+  color: #00adef;
+  text-decoration: underline;
+}
+
+.article-content a:hover {
+  color: #008abf;
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.article-content blockquote {
+  border-left: 4px solid #00adef;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #6b7280;
+}
+
+/* ============================================
+   Hero Button Hover Effects
+============================================ */
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.hero-btn-primary:hover {
+  box-shadow: 0 10px 30px rgba(0, 173, 239, 0.6) !important;
+  filter: brightness(1.05);
+  transform: scale(1.05);
+}
+
+.hero-btn-secondary:hover {
+  background-color: #ffffff !important;
+  color: #1a1a1a !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3) !important;
+  transform: scale(1.05);
+}
+
+/* ============================================
+   Bootstrap Grid Utilities  
+============================================ */
+.d-flex {
+  display: flex;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mb-60 {
+  margin-bottom: 60px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+.col-lg-7,
+.col-md-10 {
+  position: relative;
+  width: 100%;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+@media (min-width: 768px) {
+  .col-md-10 {
+    flex: 0 0 83.333333%;
+    max-width: 83.333333%;
+  }
+}
+
+@media (min-width: 992px) {
+  .col-lg-7 {
+    flex: 0 0 58.333333%;
+    max-width: 58.333333%;
+  }
+}

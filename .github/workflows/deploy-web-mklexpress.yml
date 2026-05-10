@@ -1,0 +1,64 @@
+name: Build and Deploy Next.js App with Docker - mklexpress Web
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          # Build Docker image Node 20 + Next.js app
+          docker build -t mklexpress_web:latest .
+
+      - name: Save Docker image to tar
+        run: |
+          docker save mklexpress_web:latest -o mklexpress_web.tar
+
+      - name: Upload Docker image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mklexpress_web_image
+          path: mklexpress_web.tar
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download Docker image artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mklexpress_web_image
+          path: .
+
+      - name: Install sshpass
+        run: sudo apt-get update && sudo apt-get install -y sshpass
+
+      - name: Deploy Docker container to server
+        env:
+          HOST: ${{ secrets.SERVER_HOST }}
+          USER: ${{ secrets.MKLEXPRESS_WEB_SERVER_USER }}
+          PASSWORD: ${{ secrets.MKLEXPRESS_WEB_SERVER_PASSWORD }}
+          APP_NAME: mklexpress_web
+          PORT: 9003
+        run: |
+          echo "🚀 Deploying Docker container to $HOST ..."
+
+          # Copy Docker image tar to server
+          sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no mklexpress_web.tar $USER@$HOST:~
+
+          # Load image & run container
+          sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no $USER@$HOST "
+            docker load -i mklexpress_web.tar
+            docker stop $APP_NAME || true
+            docker rm $APP_NAME || true
+            docker run -d -p $PORT:3000 --name $APP_NAME mklexpress_web:latest
+          "
