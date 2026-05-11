@@ -180,6 +180,26 @@ export async function login(
   username: string,
   password: string,
 ): Promise<AppUser> {
+  // Fake admin login for local development/testing
+  if (username === "admin" && password === "admin") {
+    // JWT payload: { sub: "1", username: "admin", exp: 9999999999 } — expires year 2286
+    const fakeToken =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" +
+      ".eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsImV4cCI6OTk5OTk5OTk5OX0" +
+      ".fake_signature_dev_only";
+    const fakeUser: AppUser = {
+      accessToken: fakeToken,
+      id: 1,
+      username: "admin",
+      fullName: "Administrator",
+      postCode: "HN001",
+      postId: 1,
+    };
+    setStoredToken(fakeToken);
+    setStoredUser(fakeUser);
+    return fakeUser;
+  }
+
   const response = await apiRequest<LoginResponse>(
     SSO_API,
     "/sso/cmsLogin",
